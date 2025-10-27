@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invoice</title>
+  <link rel="stylesheet" href="invoice.css">
+
+</head>
+<body>
+
+  <div id="full"> 
+
+      <div id="main">
+          <div id="top">
+
+              <div id="logo">
+
+                  <label class="add_logo" id="uploadLabel">
+                    + Add Your Logo
+                     <input type="file" id="logoInput" accept="image/*" style="display:none;">
+                 </label>
+          <img id="logoPreview" style="max-width:100px; margin-top:10px; display:none;height: 100px;">
+                 <br><br>
+
+
+
+
+
+
+
+
+                <input type="text" placeholder="Who is this from?" id="who"><br><br>
+
+                <div id="logo2">
+
+                    <div>
+                      <label>Bill To</label><br>
+                      <input type="text" placeholder="Who is this to?" class="whos">
+                    </div>
+
+                    <div>
+                       <label>Ship To</label><br>
+                       <input type="text" placeholder="(optional)" class="whos">
+                    </div>
+
+                </div>
+
+             </div>
+
+          <div id="invoice">
+
+            <h1>INVOICE</h1>
+
+            <div class="group" >
+               <span id="has">#</span>
+               <input type="text" inputmode="numeric" pattern="[0-9]*">
+           </div>
+           <br><br><br>
+
+          <div class="terms">
+
+            <div class="row">
+              <label>Date</label>
+              <input type="date" >
+           </div>
+
+           <div class="row">
+             <label>Payment Terms</label>
+             <input type="text">
+           </div>
+
+           <div class="row">
+             <label>Due Date</label>
+             <input type="date" >
+           </div>
+
+           <div class="row">
+             <label>PO Number</label>
+             <input type="number">
+           </div>
+
+         </div>
+
+       </div>
+
+          </div>
+
+         <div id="dtable">
+
+           <table id="intable">
+
+             <tr>
+
+               <th>Item</th>
+               <th>Quantity</th>
+               <th>Rate</th>
+               <th>Amount</th>
+
+             </tr>
+
+             <tr>
+
+              <td id="des"><input type="text" placeholder="Description of item/service..."></td>
+              <td><input type="number" class="quantity" placeholder="1" class="quantity"></td>
+              <td>
+
+              <div class="group">
+                <span class="hash">$</span>
+                <input type="text" inputmode="numeric" pattern="[0-9]*" class="rate" oninput="total(this)">
+              </div>
+
+              </td>
+              <td class="amount" class="amount">US$0.00</td>
+          
+             </tr>
+           </table><br>
+
+          <button type="button" onclick="addRow()"> + Line Item</button>
+
+         </div>
+
+         <div id="foot">
+
+           <div style="float: left;" id="left">
+
+             <label>Notes</label><br><br>
+             <input type="text" placeholder="Notes - any relevant information not already covered " class="notes"><br><br>
+
+             <label>Terms</label><br><br>
+             <input type="text" placeholder="Terms and conditions - late fees, payment methods, delivery schedule " class="notes">
+             <br><br>
+           </div>
+
+           <div style="float:right;">
+
+             <div class="terms">
+               <div class="row" >
+                 <label>Subtotal : </label>
+                 <span id="subtotal"> US$0.00</span>
+               </div>
+
+  
+               <div id="foott">
+
+                  <div id="extras"></div>
+
+                  <span data-label="Discount" data-row="discount">+ Discount</span>
+                  <span data-label="Tax" data-row="tax">+ Tax</span>
+                  <span data-label="Shipping" data-row="shipping">+ Shipping</span>
+
+                </div>
+
+
+                <div class="row" >
+                  <label>Total : </label>
+                  <span id="total"> US$0.00</span>
+                </div>
+
+                <div class="row">
+
+                  <label>Amount Paid</label>
+                  <div class="group">
+                    <span class="hash">$</span>
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" id="paid" oninput="balance()">
+                  </div>
+
+                </div>
+
+                <div class="row" >
+
+                  <label>Balance Due : </label>
+                  <span id="balance"> US$0.00</span>
+
+                </div>
+
+              </div>
+
+
+            </div>
+
+        </div>
+      </div>
+
+
+      <div id="side">
+
+           <button id="down"> &#8595;   &nbsp; Download</button>    <br>    <br>    
+    <br>
+
+
+       <form>    
+           <label>Theme</label>    <br>    <br>
+           <select>
+              <option value="Classic">Classic</option>
+              <option value="State">State</option>
+           </select>  <br>    <br>
+
+
+           <label>Currency</label>    <br>    <br>
+          <select id="currency" onchange="getCurrency()">
+  <option value="USD">USD ($)</option>
+  <option value="EUR">EUR (€)</option>
+  <option value="GBP">GBP (£)</option>
+  <option value="JPY">JPY (¥)</option>
+  <option value="CNY">CNY (¥)</option>
+  <option value="INR">INR (₹)</option>
+  <option value="AUD">AUD (A$)</option>
+  <option value="CAD">CAD (C$)</option>
+  <option value="CHF">CHF (CHF)</option>
+  <option value="NZD">NZD (NZ$)</option>
+  <option value="ZAR">ZAR (R)</option>
+  <option value="NGN">NGN (₦)</option>
+  <option value="KES">KES (KSh)</option>
+  <option value="GHS">GHS (₵)</option>
+  <option value="UGX">UGX (USh)</option>
+  <option value="TZS">TZS (TSh)</option>
+  <option value="MAD">MAD (DH)</option>
+  <option value="EGP">EGP (£)</option>
+  <option value="XOF">XOF (CFA)</option>
+  <option value="XAF">XAF (FCFA)</option>
+  <option value="BRL">BRL (R$)</option>
+  <option value="MXN">MXN ($)</option>
+  <option value="ARS">ARS ($)</option>
+  <option value="CLP">CLP ($)</option>
+  <option value="COP">COP ($)</option>
+  <option value="PEN">PEN (S/.)</option>
+  <option value="RUB">RUB (₽)</option>
+  <option value="TRY">TRY (₺)</option>
+  <option value="SEK">SEK (kr)</option>
+  <option value="NOK">NOK (kr)</option>
+  <option value="DKK">DKK (kr)</option>
+  <option value="PLN">PLN (zł)</option>
+  <option value="CZK">CZK (Kč)</option>
+  <option value="HUF">HUF (Ft)</option>
+  <option value="RON">RON (lei)</option>
+  <option value="BGN">BGN (лв)</option>
+  <option value="HRK">HRK (kn)</option>
+  <option value="ISK">ISK (kr)</option>
+  <option value="ILS">ILS (₪)</option>
+  <option value="AED">AED (د.إ)</option>
+  <option value="SAR">SAR (﷼)</option>
+  <option value="QAR">QAR (﷼)</option>
+  <option value="KWD">KWD (KD)</option>
+  <option value="BHD">BHD (BD)</option>
+  <option value="OMR">OMR (﷼)</option>
+  <option value="PKR">PKR (₨)</option>
+  <option value="BDT">BDT (৳)</option>
+  <option value="LKR">LKR (₨)</option>
+  <option value="MMK">MMK (K)</option>
+  <option value="THB">THB (฿)</option>
+  <option value="VND">VND (₫)</option>
+  <option value="IDR">IDR (Rp)</option>
+  <option value="MYR">MYR (RM)</option>
+  <option value="SGD">SGD (S$)</option>
+  <option value="HKD">HKD (HK$)</option>
+  <option value="KRW">KRW (₩)</option>
+  <option value="TWD">TWD (NT$)</option>
+  <option value="PHP">PHP (₱)</option>
+  <option value="XCD">XCD (EC$)</option>
+  <option value="JMD">JMD (J$)</option>
+  <option value="TTD">TTD (TT$)</option>
+  <option value="BBD">BBD (Bds$)</option>
+  <option value="BZD">BZD (BZ$)</option>
+  <option value="BSD">BSD (B$)</option>
+  <option value="FJD">FJD (FJ$)</option>
+  <option value="PGK">PGK (K)</option>
+  <option value="WST">WST (WS$)</option>
+  <option value="TOP">TOP (T$)</option>
+  <option value="SBD">SBD (SI$)</option>
+  <option value="MVR">MVR (Rf)</option>
+          </select>
+
+        </form>
+  <br>
+
+
+
+       <p id="save" onclick="save()">Save Default</p>
+      </div>
+
+
+  </div>
+
+
+ 
+  <script src="invoice.js">
+
+  </script>
+</body>
+</html>
